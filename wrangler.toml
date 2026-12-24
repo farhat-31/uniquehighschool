@@ -1,0 +1,7 @@
+name = "uniquehighschool"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"
+
+[[kv_namespaces]]
+binding = "DB"
+id = "d67abc76323f4934af62f6298d3b3f70"

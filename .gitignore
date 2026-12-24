@@ -1,0 +1,6 @@
+.admin.json
+.dev.vars
+.wrangler/
+dist/
+node_modules/
+__pycache__/

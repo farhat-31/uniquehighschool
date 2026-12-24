@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin | Unique High School</title>
+<link rel="icon" href="/images/logo-1.png">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#13284b;--red:#c62828;--gold:#e9a825;--cream:#fbf7ef;--ink:#1d2433;--muted:#5d6678;--line:#e3ddd0;--bg:#f6f3ec;--ok:#1d7a46}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;color:var(--navy);margin:0 0 .5em;line-height:1.2}
+img{display:block;max-width:100%}
+button,input,textarea,select{font:inherit}
+.btn{background:var(--red);color:#fff;border:0;border-radius:9px;padding:10px 18px;font-weight:600;cursor:pointer}
+.btn:hover{filter:brightness(.92)}
+.btn.sec{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.sm{padding:6px 12px;font-size:.85rem}
+.btn.danger{background:#fff;color:var(--red);box-shadow:inset 0 0 0 1.5px #f0c9c9}
+.btn:disabled{opacity:.5;cursor:default}
+label{display:block;font-weight:600;font-size:.88rem;color:var(--navy);margin-bottom:14px}
+label small{font-weight:400;color:var(--muted)}
+input,textarea{display:block;width:100%;margin-top:6px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font-weight:400}
+textarea{resize:vertical;min-height:90px}
+input:focus,textarea:focus{outline:2px solid #1c3a6b;border-color:transparent}
+
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:16px}
+.loginbox{background:#fff;border:1px solid var(--line);border-radius:16px;padding:36px;width:min(380px,100%);text-align:center;box-shadow:0 20px 50px -25px rgba(19,40,75,.35)}
+.loginbox img{width:72px;margin:0 auto 12px}
+.loginbox form{text-align:left;margin-top:18px}
+.loginbox .btn{width:100%}
+.err{color:var(--red);font-size:.88rem;min-height:1.3em;margin:8px 0 0}
+
+/* app */
+#app{display:none}
+.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20}
+.top .in{max-width:1180px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.top strong{font-family:Fraunces,serif;font-size:1.15rem}
+.top .sp{flex:1}
+.top a{color:var(--gold);text-decoration:none;font-weight:500}
+.status{font-size:.85rem;color:#c8d3e8}
+.status.dirty{color:var(--gold)}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 16px 80px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
+.tab{background:#fff;border:2px solid var(--line);border-radius:14px;padding:16px 18px;text-align:left;cursor:pointer;color:var(--ink)}
+.tab b{display:block;font-family:Fraunces,serif;font-size:1.2rem;color:var(--navy)}
+.tab span{color:var(--muted);font-size:.88rem}
+.tab.on{border-color:var(--red);background:#fff8f6}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:20px}
+.card h2{font-size:1.25rem;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cover{border-radius:10px;aspect-ratio:16/9;object-fit:cover;width:100%;background:var(--cream);margin-bottom:10px}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.ph{position:relative}
+.ph img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+.ph button{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;cursor:pointer;line-height:1}
+.ph .cv{left:4px;right:auto;width:auto;border-radius:6px;padding:0 6px;font-size:.72rem}
+.upd{display:grid;grid-template-columns:84px 1fr auto;gap:12px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+.upd:first-of-type{border-top:0}
+.upd img,.upd .noimg{width:84px;height:64px;object-fit:cover;border-radius:8px;background:var(--cream)}
+.upd time{font-size:.8rem;color:var(--red);font-weight:600}
+.upd p{margin:2px 0 0;color:var(--muted);font-size:.88rem;white-space:pre-line}
+.upd .btnrow{flex-direction:column}
+.empty{color:var(--muted);font-style:italic}
+.newupd{background:var(--cream);border-radius:12px;padding:16px;margin-top:12px}
+.newupd .pv{max-height:120px;border-radius:8px;margin-bottom:10px}
+.toast{position:fixed;bottom:20px;left:50%;translate:-50% 0;background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;opacity:0;transition:.3s;pointer-events:none;z-index:50}
+.toast.show{opacity:1}
+.toast.ok{background:var(--ok)}.toast.bad{background:var(--red)}
+.picker{position:fixed;inset:0;background:rgba(10,18,35,.7);display:none;align-items:center;justify-content:center;z-index:40;padding:16px}
+.picker.open{display:flex}
+.picker .box{background:#fff;border-radius:14px;width:min(900px,100%);max-height:85vh;display:flex;flex-direction:column}
+.picker header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.picker .photos{overflow:auto;padding:16px 20px}
+.picker .ph img{cursor:pointer}
+.picker .ph img:hover{outline:3px solid var(--red)}
+.hidden{display:none}
+@media (max-width:900px){.grid,.row{grid-template-columns:1fr}.tabs{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<section id="login">
+  <div class="loginbox">
+    <img src="/images/uhslogo.png" alt="">
+    <h1>Admin Login</h1>
+    <p style="color:var(--muted);margin:0">Unique High School website</p>
+    <form id="loginForm">
+      <label>Password<input type="password" id="pw" autocomplete="current-password" required autofocus></label>
+      <button class="btn" type="submit">Log in</button>
+      <p class="err" id="loginErr"></p>
+    </form>
+  </div>
+</section>
+
+<div id="app">
+  <div class="top"><div class="in">
+    <strong>Admin · Sections</strong>
+    <span class="status" id="status">All changes saved</span>
+    <span class="sp"></span>
+    <a id="viewLink" href="/pre-primary.html" target="_blank">View page ↗</a>
+    <button class="btn" id="saveBtn" disabled>Save changes</button>
+    <button class="btn sec sm" id="logoutBtn">Log out</button>
+  </div></div>
+
+  <div class="wrap">
+    <div class="tabs" id="tabs"></div>
+
+    <div class="grid">
+      <div>
+        <div class="card">
+          <h2>Section details</h2>
+          <div class="row">
+            <label>Section name<input data-f="name"></label>
+            <label>Grades shown<input data-f="grades" placeholder="e.g. Class 1 – 5"></label>
+          </div>
+          <label>Classes <small>(comma separated)</small><input data-f="classes"></label>
+          <label>Tagline<input data-f="tagline"></label>
+          <label>Description<textarea data-f="description" rows="5"></textarea></label>
+          <label>Timings<input data-f="timings"></label>
+          <label>Highlights <small>(one per line)</small><textarea data-f="highlights" rows="6"></textarea></label>
+        </div>
+
+        <div class="card">
+          <h2>Updates &amp; notices <span class="muted" style="font:500 .85rem Inter;color:var(--muted)" id="updCount"></span></h2>
+          <div id="updList"></div>
+          <div class="newupd">
+            <h3 id="updFormTitle" style="font-size:1.05rem">Add an update</h3>
+            <div class="row">
+              <label>Title<input id="uTitle"></label>
+              <label>Date<input id="uDate" type="date"></label>
+            </div>
+            <label>Details<textarea id="uText" rows="3"></textarea></label>
+            <img class="pv hidden" id="uPrev" alt="">
+            <div class="btnrow">
+              <label class="btn sec sm" style="margin:0">Attach image<input type="file" id="uFile" accept="image/*" hidden></label>
+              <button class="btn sec sm hidden" id="uClearImg" type="button">Remove image</button>
+              <span style="flex:1"></span>
+              <button class="btn sec sm hidden" id="uCancel" type="button">Cancel</button>
+              <button class="btn sm" id="uAdd" type="button">Add update</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2>Cover image</h2>
+          <img class="cover" id="coverImg" alt="">
+          <div class="btnrow">
+            <label class="btn sec sm" style="margin:0">Upload new<input type="file" id="coverFile" accept="image/*" hidden></label>
+            <button class="btn sec sm" id="coverPick" type="button">Choose from gallery</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Photos <span style="font:500 .85rem Inter;color:var(--muted)" id="phCount"></span></h2>
+          <div class="btnrow" style="margin-bottom:14px">
+            <label class="btn sec sm" style="margin:0">Upload photos<input type="file" id="phFile" accept="image/*" multiple hidden></label>
+            <button class="btn sec sm" id="phPick" type="button">Add from gallery</button>
+          </div>
+          <div class="photos" id="phList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="picker" id="picker"><div class="box">
+  <header><h3 style="margin:0">Choose an image</h3><button class="btn sec sm" id="pickClose">Close</button></header>
+  <div class="photos" id="pickList"></div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  var KEYS = ['pre-primary', 'primary', 'high-school'];
+  var token = '', data = null, cur = 'pre-primary', dirty = false, editingId = null, uImage = '';
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var src = function (p) { return p ? '/' + (/^images\/(?!uploads\/)/.test(p) ? p.replace(/^images\//, 'thumbs/') : p) : ''; };
+  try { token = sessionStorage.getItem('uhs_admin') || ''; } catch (e) {}
+
+  function toast(msg, kind) {
+    var t = $('toast'); t.textContent = msg; t.className = 'toast show ' + (kind || '');
+    clearTimeout(toast.t); toast.t = setTimeout(function () { t.className = 'toast'; }, 2600);
+  }
+  function api(path, body) {
+    return fetch(path, {
+      method: body ? 'POST' : 'GET',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+      body: body ? JSON.stringify(body) : undefined
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (r.status === 401 && path !== '/api/login') { showLogin('Session expired — please log in again.'); }
+        if (!r.ok) throw new Error(j.error || 'Request failed');
+        return j;
+      });
+    });
+  }
+  function setDirty(v) {
+    dirty = v; $('saveBtn').disabled = !v;
+    $('status').textContent = v ? 'Unsaved changes' : 'All changes saved';
+    $('status').className = 'status' + (v ? ' dirty' : '');
+  }
+  function showLogin(msg) {
+    token = ''; try { sessionStorage.removeItem('uhs_admin'); } catch (e) {}
+    $('app').style.display = 'none'; $('login').style.display = 'grid'; $('loginErr').textContent = msg || '';
+  }
+  function showApp() {
+    $('login').style.display = 'none'; $('app').style.display = 'block';
+    fetch('/data/sections.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+      data = d; render(); setDirty(false);
+    });
+  }
+
+  // ---------- login ----------
+  $('loginForm').addEventListener('submit', function (e) {
+    e.preventDefault(); $('loginErr').textContent = '';
+    api('/api/login', { password: $('pw').value }).then(function (j) {
+      token = j.token; try { sessionStorage.setItem('uhs_admin', token); } catch (e) {}
+      $('pw').value = ''; showApp();
+    }).catch(function (err) { $('loginErr').textContent = err.message; });
+  });
+  $('logoutBtn').onclick = function () {
+    if (dirty && !window.confirm('You have unsaved changes. Log out anyway?')) return;
+    api('/api/logout', {}).finally(function () { showLogin(); });
+  };
+  if (token) api('/api/check').then(showApp).catch(function () { showLogin(); }); else showLogin();
+
+  // ---------- render ----------
+  function render() {
+    $('tabs').innerHTML = KEYS.map(function (k) {
+      var s = data[k];
+      return '<button class="tab' + (k === cur ? ' on' : '') + '" data-k="' + k + '"><b>' + esc(s.name) + '</b><span>' + esc(s.grades) + '</span></button>';
+    }).join('');
+    var s = data[cur];
+    document.querySelectorAll('[data-f]').forEach(function (el) {
+      var f = el.dataset.f, v = s[f];
+      el.value = f === 'classes' ? (v || []).join(', ') : f === 'highlights' ? (v || []).join('\n') : (v || '');
+    });
+    $('viewLink').href = '/' + cur + '.html';
+    $('coverImg').src = s.image ? '/' + s.image : '';
+    renderPhotos(); renderUpdates(); resetUpdForm();
+  }
+  function renderPhotos() {
+    var s = data[cur];
+    $('phCount').textContent = s.photos.length + ' photos';
+    $('phList').innerHTML = s.photos.length ? s.photos.map(function (p, i) {
+      return '<div class="ph"><img src="' + esc(src(p)) + '" alt="" loading="lazy"><button title="Remove" data-rm="' + i + '">×</button><button class="cv" title="Use as cover" data-cv="' + i + '">Cover</button></div>';
+    }).join('') : '<p class="empty">No photos yet.</p>';
+  }
+  function renderUpdates() {
+    var s = data[cur];
+    var ups = s.updates.slice().sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); });
+    $('updCount').textContent = ups.length ? '(' + ups.length + ')' : '';
+    $('updList').innerHTML = ups.length ? ups.map(function (u) {
+      return '<div class="upd">' + (u.image ? '<img src="' + esc(src(u.image)) + '" alt="">' : '<div class="noimg"></div>') +
+        '<div><time>' + esc(u.date) + '</time><h3 style="font-size:1rem;margin:0">' + esc(u.title) + '</h3><p>' + esc(u.text) + '</p></div>' +
+        '<div class="btnrow"><button class="btn sec sm" data-ed="' + esc(u.id) + '">Edit</button><button class="btn danger sm" data-del="' + esc(u.id) + '">Delete</button></div></div>';
+    }).join('') : '<p class="empty">No updates yet. Add the first one below.</p>';
+  }
+
+  $('tabs').addEventListener('click', function (e) {
+    var b = e.target.closest('.tab'); if (!b) return;
+    cur = b.dataset.k; render();
+  });
+
+  // field edits
+  document.querySelectorAll('[data-f]').forEach(function (el) {
+    el.addEventListener('input', function () {
+      var f = el.dataset.f, s = data[cur];
+      if (f === 'classes') s.classes = el.value.split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+      else if (f === 'highlights') s.highlights = el.value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+      else s[f] = el.value;
+      if (f === 'name' || f === 'grades') {
+        var tab = document.querySelector('.tab.on'); tab.querySelector('b').textContent = s.name; tab.querySelector('span').textContent = s.grades;
+      }
+      setDirty(true);
+    });
+  });
+
+  // ---------- uploads ----------
+  // Shrink big photos in the browser (max 1600px, JPEG) before uploading.
+  function shrink(file) {
+    return new Promise(function (res) {
+      if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return res({ blob: file, name: file.name });
+      var url = URL.createObjectURL(file), im = new Image();
+      im.onload = function () {
+        URL.revokeObjectURL(url);
+        var sc = Math.min(1, 1600 / Math.max(im.width, im.height));
+        if (sc === 1 && file.size < 1.5 * 1024 * 1024) return res({ blob: file, name: file.name });
+        var c = document.createElement('canvas');
+        c.width = Math.round(im.width * sc); c.height = Math.round(im.height * sc);
+        var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+        c.toBlob(function (b) { res(b ? { blob: b, name: file.name.replace(/\.\w+$/, '') + '.jpg' } : { blob: file, name: file.name }); }, 'image/jpeg', 0.85);
+      };
+      im.onerror = function () { URL.revokeObjectURL(url); res({ blob: file, name: file.name }); };
+      im.src = url;
+    });
+  }
+  function upload(file) {
+    return shrink(file).then(function (f) {
+      if (f.blob.size > 8 * 1024 * 1024) throw new Error(file.name + ' is larger than 8 MB');
+      return fetch('/api/upload?name=' + encodeURIComponent(f.name), {
+        method: 'POST', headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/octet-stream' }, body: f.blob
+      });
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (r.status === 401) showLogin('Session expired — please log in again.');
+        if (!r.ok) throw new Error(j.error || 'Upload failed');
+        return j.path;
+      });
+    });
+  }
+  $('coverFile').onchange = function () {
+    var f = this.files[0]; this.value = ''; if (!f) return;
+    toast('Uploading…');
+    upload(f).then(function (p) { data[cur].image = p; $('coverImg').src = '/' + p; setDirty(true); toast('Cover uploaded', 'ok'); })
+      .catch(function (e) { toast(e.message, 'bad'); });
+  };
+  $('phFile').onchange = function () {
+    var files = Array.prototype.slice.call(this.files); this.value = ''; if (!files.length) return;
+    var key = cur, done = 0;
+    toast('Uploading ' + files.length + ' photo(s)…');
+    files.reduce(function (pr, f) {
+      return pr.then(function () { return upload(f).then(function (p) { data[key].photos.push(p); done++; }); });
+    }, Promise.resolve()).then(function () { toast(done + ' photo(s) uploaded', 'ok'); })
+      .catch(function (e) { toast(e.message, 'bad'); })
+      .finally(function () { if (done) { setDirty(true); if (key === cur) renderPhotos(); } });
+  };
+  $('phList').addEventListener('click', function (e) {
+    var s = data[cur], rm = e.target.dataset.rm, cv = e.target.dataset.cv;
+    if (rm != null) { s.photos.splice(+rm, 1); renderPhotos(); setDirty(true); }
+    if (cv != null) { s.image = s.photos[+cv]; $('coverImg').src = '/' + s.image; setDirty(true); toast('Cover image set'); }
+  });
+
+  // ---------- gallery picker ----------
+  var pickMode = '', galleryImgs = null;
+  function openPicker(mode) {
+    pickMode = mode; $('picker').classList.add('open');
+    var show = function () {
+      $('pickList').innerHTML = galleryImgs.map(function (p) {
+        return '<div class="ph"><img src="' + esc(src(p)) + '" data-p="' + esc(p) + '" alt="" loading="lazy"></div>';
+      }).join('');
+    };
+    if (galleryImgs) return show();
+    fetch('/gallery.html').then(function (r) { return r.text(); }).then(function (h) {
+      var m = h.match(/data-full="images\/[^"]+"/g) || [];
+      galleryImgs = m.map(function (x) { return x.slice(11, -1); });
+      var up = [];
+      KEYS.forEach(function (k) { data[k].photos.concat(data[k].image).forEach(function (p) { if (/^images\/uploads\//.test(p) && up.indexOf(p) < 0) up.push(p); }); });
+      galleryImgs = up.concat(galleryImgs);
+      show();
+    });
+  }
+  $('coverPick').onclick = function () { openPicker('cover'); };
+  $('phPick').onclick = function () { openPicker('photo'); };
+  $('pickClose').onclick = function () { $('picker').classList.remove('open'); };
+  $('picker').addEventListener('click', function (e) {
+    if (e.target === this) return this.classList.remove('open');
+    var p = e.target.dataset && e.target.dataset.p; if (!p) return;
+    if (pickMode === 'cover') { data[cur].image = p; $('coverImg').src = '/' + p; $('picker').classList.remove('open'); }
+    else { if (data[cur].photos.indexOf(p) < 0) data[cur].photos.push(p); renderPhotos(); e.target.style.opacity = .4; toast('Photo added'); }
+    setDirty(true);
+  });
+
+  // ---------- updates ----------
+  function resetUpdForm() {
+    editingId = null; uImage = '';
+    $('uTitle').value = ''; $('uText').value = ''; $('uDate').value = new Date().toISOString().slice(0, 10);
+    $('uPrev').classList.add('hidden'); $('uClearImg').classList.add('hidden'); $('uCancel').classList.add('hidden');
+    $('uAdd').textContent = 'Add update'; $('updFormTitle').textContent = 'Add an update';
+  }
+  function setUImg(p) {
+    uImage = p; $('uPrev').src = p ? '/' + p : ''; $('uPrev').classList.toggle('hidden', !p); $('uClearImg').classList.toggle('hidden', !p);
+  }
+  $('uFile').onchange = function () {
+    var f = this.files[0]; this.value = ''; if (!f) return;
+    toast('Uploading…');
+    upload(f).then(function (p) { setUImg(p); toast('Image attached', 'ok'); }).catch(function (e) { toast(e.message, 'bad'); });
+  };
+  $('uClearImg').onclick = function () { setUImg(''); };
+  $('uCancel').onclick = resetUpdForm;
+  $('uAdd').onclick = function () {
+    var title = $('uTitle').value.trim();
+    if (!title) { $('uTitle').focus(); return toast('Please enter a title', 'bad'); }
+    var s = data[cur], obj = { title: title, date: $('uDate').value, text: $('uText').value.trim(), image: uImage };
+    if (editingId) {
+      var u = s.updates.filter(function (x) { return x.id === editingId; })[0];
+      if (u) Object.assign(u, obj);
+    } else {
+      obj.id = 'u' + Date.now().toString(36); s.updates.push(obj);
+    }
+    toast(editingId ? 'Update edited — remember to save' : 'Update added — remember to save');
+    resetUpdForm(); renderUpdates(); setDirty(true);
+  };
+  $('updList').addEventListener('click', function (e) {
+    var s = data[cur], ed = e.target.dataset.ed, del = e.target.dataset.del;
+    if (del && window.confirm('Delete this update?')) {
+      s.updates = s.updates.filter(function (u) { return u.id !== del; }); renderUpdates(); setDirty(true);
+    }
+    if (ed) {
+      var u = s.updates.filter(function (x) { return x.id === ed; })[0]; if (!u) return;
+      editingId = ed; $('uTitle').value = u.title; $('uDate').value = u.date; $('uText').value = u.text; setUImg(u.image);
+      $('uAdd').textContent = 'Save edit'; $('updFormTitle').textContent = 'Edit update'; $('uCancel').classList.remove('hidden');
+      $('uTitle').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  });
+
+  // ---------- save ----------
+  $('saveBtn').onclick = function () {
+    $('saveBtn').disabled = true;
+    api('/api/sections', data).then(function () { setDirty(false); toast('Saved — the website is updated', 'ok'); })
+      .catch(function (e) { $('saveBtn').disabled = false; toast(e.message, 'bad'); });
+  };
+  addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); if (dirty) $('saveBtn').click(); }
+  });
+  addEventListener('beforeunload', function (e) { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+})();
+</script>
+</body>
+</html>

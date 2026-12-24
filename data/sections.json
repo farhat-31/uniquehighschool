@@ -1,0 +1,103 @@
+{
+  "pre-primary": {
+    "name": "Pre-Primary",
+    "grades": "Nursery · LKG · UKG",
+    "classes": [
+      "Nursery",
+      "LKG",
+      "UKG"
+    ],
+    "tagline": "Joyful first steps into learning",
+    "description": "Our Pre-Primary section gives the youngest children a safe and secure, calm and stimulating environment where they build confidence, curiosity and good habits through play, rhymes, stories, art and celebration.",
+    "highlights": [
+      "Safe, secure and caring classrooms",
+      "Learning through play, rhymes, stories and art",
+      "Music, dance and festival celebrations",
+      "Focus on English speaking from the very start",
+      "Uniform: Boys – red-black striped shorts & white shirt; Girls – red-black striped frock & white shirt; black shoes & black socks"
+    ],
+    "timings": "8:30 AM – 3:30 PM (Mon – Sat)",
+    "image": "images/hd-primary.jpg",
+    "photos": [
+      "images/hd-preprimary.jpg",
+      "images/20251114_101006-scaled.jpg",
+      "images/20251114_102415-scaled.jpg",
+      "images/20251114_102440-scaled.jpg",
+      "images/20251114_103014-scaled.jpg",
+      "images/20251114_103643-scaled.jpg",
+      "images/20251114_104314-scaled.jpg",
+      "images/20251114_105159-scaled.jpg"
+    ],
+    "updates": []
+  },
+  "primary": {
+    "name": "Primary",
+    "grades": "Class 1 – 5",
+    "classes": [
+      "Class 1",
+      "Class 2",
+      "Class 3",
+      "Class 4",
+      "Class 5"
+    ],
+    "tagline": "Strong foundations, curious minds",
+    "description": "In the Primary section children follow the state syllabus with CCE methodology, strengthening reading, writing, numeracy and communication, while discovering their talents through a wide range of activities.",
+    "highlights": [
+      "State syllabus with CCE methodology",
+      "Abacus, Vedic Maths and Handwriting classes",
+      "Spell Bee, Spoken English and Computer Education",
+      "Karate, Yoga, Dance and Music",
+      "Uniform: Sky blue shorts / skirt with white-blue striped shirt; black shoes & blue socks"
+    ],
+    "timings": "8:30 AM – 3:30 PM (Mon – Sat)",
+    "image": "images/hd-primary.jpg",
+    "photos": [
+      "images/hd-primary.jpg",
+      "images/IMG_20260126_092216-scaled.jpg",
+      "images/IMG_20260126_092231-scaled.jpg",
+      "images/IMG_20260126_092833.jpg",
+      "images/IMG_20260126_093129-scaled.jpg",
+      "images/IMG_20260126_093253-1-scaled.jpg",
+      "images/IMG_20260126_093253-scaled.jpg",
+      "images/IMG_20260126_093258-scaled.jpg"
+    ],
+    "updates": []
+  },
+  "high-school": {
+    "name": "High School",
+    "grades": "Class 6 – 10",
+    "classes": [
+      "Class 6",
+      "Class 7",
+      "Class 8",
+      "Class 9",
+      "Class 10"
+    ],
+    "tagline": "Outstanding SSC results, every year",
+    "description": "Our High School section prepares students for the SSC examinations with well-qualified teachers, supervised study hours and special focus on slow performers — achieving outstanding results at Mandal and District level every year.",
+    "highlights": [
+      "IIT Foundation programme",
+      "Olympiad examinations (SOF: NCO / IEO / IMO / NSO)",
+      "Supervised study hours 3:30 PM – 5:30 PM",
+      "Science talent tests and science project exhibitions",
+      "Bharath Scouts, debates, elocution and essay writing"
+    ],
+    "timings": "8:30 AM – 3:30 PM (Mon – Sat) · Study hours 3:30 – 5:30 PM",
+    "image": "images/hd-highschool.jpg",
+    "photos": [
+      "images/2026RESULTS1.jpeg",
+      "images/2026RESULTS2.jpeg",
+      "images/2026RESULTS3.jpeg",
+      "images/2026RESULTS4.png"
+    ],
+    "updates": [
+      {
+        "id": "u1",
+        "title": "SSC Results 2025-26",
+        "date": "2026-04-30",
+        "text": "Congratulations to all our SSC toppers of March 2026!",
+        "image": "images/2026RESULTS2.jpeg"
+      }
+    ]
+  }
+}
