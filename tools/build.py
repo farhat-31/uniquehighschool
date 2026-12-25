@@ -192,7 +192,7 @@ home = f'''
 <section class="wrap feature">
   <div class="cards">
     <a class="card" href="academics.html"><img src="thumbs/{cats["results"][0]}" alt="" loading="lazy"><div><h3>Academics</h3><p>State syllabus with CCE methodology and outstanding SSC results every year.</p></div></a>
-    <a class="card" href="activities.html"><img src="thumbs/{cd[0]}" alt="" loading="lazy"><div><h3>Activities</h3><p>IIT foundation, abacus, karate, music, dance, yoga, scouts and much more.</p></div></a>
+    <a class="card" href="activities.html"><img src="thumbs/{cd[0]}" alt="" loading="lazy"><div><h3>Activities</h3><p>IIT foundation, abacus, karate, music, dance, yoga, scouts &amp; guides and much more.</p></div></a>
     <a class="card" href="facilities.html"><img src="thumbs/002.jpg" alt="" loading="lazy"><div><h3>Facilities</h3><p>A supportive management and a well-equipped campus with a family atmosphere.</p></div></a>
   </div>
 </section>
@@ -266,12 +266,12 @@ acad = f'''
 <section class="wrap"><div class="sechead"><div><p class="eyebrow">Achievements</p><h2>SSC Results 2025-26</h2></div></div>
   <div class="mosaic">{"".join(fig(f, "SSC results 2025-26", "zoom") for f in cats["results"])}</div></section>
 '''
-write("academics.html", page("academics.html", "Academics", acad, "teachers.jpg", "Learning that builds confident thinkers"))
+write("academics.html", page("academics.html", "Academics", acad, "academics-header.jpg", "Learning that builds confident thinkers").replace('<section class="pagehead"', '<section class="pagehead full"', 1))
 
 # ---------------- ACTIVITIES ----------------
 courses = ["IIT Foundation programme", "Abacus Classes", "Vedic Maths", "Arts", "Music", "Karate", "Hand-writing Classes",
            "Spell Bee Classes", "Bharath Scouts (NCC)", "Singing", "Dance Classes", "Yoga & Meditation", "Spoken English",
-           "Physical Education", "Computer Education", "Reasoning Classes"]
+           "Physical Education", "Computer Education", "Reasoning Classes", "Scouts & Guides", "and much more…"]
 comps = ["Olympiad Examinations (SOF: NCO / IEO / IMO / NSO)", "Science Talent Tests", "Drawing", "Singing", "Handwriting",
          "Debates", "Essay Writing", "Elocutions", "Spell Bee", "Games and Sports", "Exhibition of Science Projects"]
 act = f'''
@@ -395,9 +395,9 @@ ct = f'''
 write("contact.html", page("contact.html", "Contact", ct, "IMG_20221224_113759-scaled.jpg", "We'd love to hear from you"))
 
 # ---------------- SECTION PAGES (content loaded from data/sections.json) ----------------
-SEC_HERO = {"pre-primary": "pp-header.jpg", "primary": "pr-header.jpg", "high-school": cats["republic-day"][10]}
+SEC_HERO = {"pre-primary": "pp-header-2.jpg", "primary": "pr-header-4.jpg", "high-school": "hs-header.jpg"}
 for (h, t), key in zip(SECTIONS, ["pre-primary", "primary", "high-school"]):
     body = f'''<div id="section" data-key="{key}"><section class="wrap"><p class="muted">Loading…</p></section></div>'''
-    write(h, page(h, t.split(" (")[0], body, SEC_HERO[key], t.split("(")[1].rstrip(")"), extra_js='<script src="js/sections.js"></script>').replace('<section class="pagehead"', {"pre-primary": '<section class="pagehead photo kg"', "primary": '<section class="pagehead photo kg pr"'}.get(key, '<section class="pagehead plain"'), 1))
+    write(h, page(h, t.split(" (")[0], body, SEC_HERO[key], t.split("(")[1].rstrip(")"), extra_js='<script src="js/sections.js"></script>').replace('<section class="pagehead"', {"pre-primary": '<section class="pagehead full pp"', "primary": '<section class="pagehead photo kg pr"', "high-school": '<section class="pagehead full hs"'}.get(key, '<section class="pagehead plain"'), 1))
 
 print({k: len(v) for k, v in cats.items()})
